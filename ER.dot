@@ -1,0 +1,34 @@
+digraph avia {
+graph [rankdir=TB, bgcolor="white", nodesep=.22, ranksep=.40, splines=polyline, pad=.1]
+node [shape=box,fontname="Times New Roman",fontsize=13,margin=".09,.05",color="#444444"]
+edge [color="#666666",arrowsize=.55,penwidth=.8]
+{rank=same; cities; airlines; customers; passengers}
+{rank=same; airports; aircraft; baggage_tariffs; bookings}
+{rank=same; routes; aircraft_seats; payments}
+{rank=same; fares; flights; booking_confirmations; refunds}
+{rank=same; flight_status_history; tickets}
+cities -> airports
+airports -> routes [label=" ×2",fontsize=10]
+airlines -> routes
+airlines -> aircraft
+airlines -> baggage_tariffs
+aircraft -> aircraft_seats
+aircraft -> flights
+routes -> fares
+routes -> flights
+flights -> flight_status_history
+flights -> bookings [constraint=false]
+flights -> tickets
+aircraft_seats -> tickets
+customers -> bookings
+bookings -> tickets
+bookings -> payments
+passengers -> tickets
+payments -> refunds
+bookings -> booking_confirmations [style=dashed]
+payments -> booking_confirmations [style=dashed]
+tickets -> baggage
+webhook_events [style=dashed]
+{rank=same; baggage; webhook_events}
+payments -> webhook_events [style=dotted,arrowhead=none,constraint=false]
+}

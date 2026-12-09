@@ -1,0 +1,55 @@
+PASS versions_applied: {1,2,3,4,5}
+PASS historical_rows_and_confirmations: 400|400|320
+PASS operational_seed: 1650
+PASS runtime_role: avia_app
+PASS role_cannot_write_protected_tables: f|f|f
+PASS openapi_operation: True
+PASS input_validation: iata_code
+PASS crud_create_and_read: {'passenger_id': 10000, 'passport_number': 'TEST001'}
+PASS crud_update_and_filter: [{'passenger_id': 10000, 'passport_number': 'TEST002'}]
+PASS crud_delete: 10000
+PASS import_accepts_valid_rows: [2]
+PASS import_reports_errors: [False, True, True, True]
+PASS import_replay_is_idempotent: [{'line': 2, 'error': None, 'airport_id': 10000}, {'line': 3, 'error': 'Код аэропорта уже существует', 'airport_id': None}, {'line': 4, 'error': 'Город не найден', 'airport_id': None}, {'line': 5, 'error': 'Некорректный код или UUID города', 'airport_id': None}]
+PASS flight_search: 10000
+PASS flight_pagination: 10001
+PASS flight_sort: 10001
+PASS free_seats: 24
+PASS whole_booking_rollback_on_second_ticket: 400|600|1200
+PASS create_order_with_baggage: 1
+PASS hold_removes_seat: 23
+PASS booking_read: ('pending', 10000)
+PASS database_rejects_ticket_on_another_flight: 0
+PASS failed_payment_keeps_hold: failed
+PASS payment_transaction_rollback: pending|0|0
+PASS payment_with_price_and_baggage: ('completed', Decimal('5500'))
+PASS payment_replay: 10002
+PASS payment_confirmation: confirmed
+PASS Q6_counts_payment_attempts: {'booking_id': 10001, 'attempts': 2, 'failed': 1}
+PASS draft_flight_consistency: 0
+PASS schedule_preserves_ticketed_flight: 23503
+PASS audit_for_both_entities: 2
+PASS Q5_expected_sales: [{'route_id': 1, 'sold': 1}]
+PASS Q7_expected_occupancy: (1, 48, Decimal('2.08'))
+PASS Q8_expected_payment_delta: 5500.0
+PASS cancellation_with_refund: ('cancelled', True)
+PASS repeat_cancellation: 10000
+PASS Q8_expected_refund_delta: 0.0
+PASS cancel_frees_seat: 24
+PASS materialized_refresh: 0
+PASS parallel_http_single_winner: ['accepted', 'conflict']
+PASS parallel_active_ticket_invariant: 1
+PASS no_partial_order_after_race: 0
+PASS two_sessions_commit: one winner, B waited; 23505 after COMMIT
+PASS two_sessions_rollback: one winner, B waited; success after ROLLBACK
+PASS effective_expiration: expired
+PASS Q4_lists_expired_hold: True
+PASS reuse_expired_seat: pending
+PASS expired_order_cancelled_atomically: cancelled|cancelled
+PASS schedule_update: delayed
+PASS schedule_delete_unused: 10003
+PASS schedule_delete_cascades_history: 0
+PASS tariff_exclusion_sqlstate: 23P01
+PASS tariff_update: 8100.0
+PASS tariff_delete: 10000
+54 checks passed.

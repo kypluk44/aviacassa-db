@@ -1,0 +1,143 @@
+{
+  "version": "18.7",
+  "load_counts": "10000|80000|120000|80000|4235",
+  "measurements": {
+    "Q1": {
+      "before": {
+        "ms": 0.179,
+        "hits": 21,
+        "reads": 0,
+        "dirtied": 0,
+        "wal_bytes": 0,
+        "nodes": [
+          "Limit",
+          "Sort",
+          "Nested Loop",
+          "Seq Scan",
+          "Hash Join",
+          "Hash",
+          "Index Scan [flights_route_id_scheduled_departure_key]"
+        ]
+      },
+      "after": {
+        "ms": 0.093,
+        "hits": 18,
+        "reads": 0,
+        "dirtied": 0,
+        "wal_bytes": 0,
+        "nodes": [
+          "Limit",
+          "Sort",
+          "Nested Loop",
+          "Seq Scan",
+          "Index Scan [routes_airports_ix]",
+          "Index Scan [flights_route_id_scheduled_departure_key]"
+        ]
+      }
+    },
+    "Q2": {
+      "before": {
+        "ms": 0.206,
+        "hits": 59,
+        "reads": 0,
+        "dirtied": 0,
+        "wal_bytes": 0,
+        "nodes": [
+          "Sort",
+          "Hash Join",
+          "Nested Loop",
+          "Bitmap Heap Scan",
+          "Bitmap Index Scan [one_active_passenger]",
+          "Index Scan [booking_flight_key]",
+          "Hash",
+          "Index Scan [flights_pkey]",
+          "Bitmap Index Scan [aircraft_seats_aircraft_id_seat_number_key]"
+        ]
+      },
+      "after": {
+        "ms": 0.205,
+        "hits": 59,
+        "reads": 0,
+        "dirtied": 0,
+        "wal_bytes": 0,
+        "nodes": [
+          "Sort",
+          "Hash Join",
+          "Nested Loop",
+          "Bitmap Heap Scan",
+          "Bitmap Index Scan [one_active_passenger]",
+          "Index Scan [booking_flight_key]",
+          "Hash",
+          "Index Scan [flights_pkey]",
+          "Bitmap Index Scan [seats_aircraft_class_ix]"
+        ]
+      }
+    },
+    "Q8": {
+      "before": {
+        "ms": 3.426,
+        "hits": 1072,
+        "reads": 0,
+        "dirtied": 0,
+        "wal_bytes": 0,
+        "nodes": [
+          "WindowAgg",
+          "Merge Join",
+          "Sort",
+          "Function Scan",
+          "Subquery Scan",
+          "Aggregate",
+          "Append",
+          "Seq Scan",
+          "Nested Loop",
+          "Index Scan [payments_pkey]"
+        ]
+      },
+      "after": {
+        "ms": 0.766,
+        "hits": 259,
+        "reads": 0,
+        "dirtied": 0,
+        "wal_bytes": 0,
+        "nodes": [
+          "WindowAgg",
+          "Merge Join",
+          "Sort",
+          "Function Scan",
+          "Subquery Scan",
+          "Aggregate",
+          "Append",
+          "Bitmap Heap Scan",
+          "Bitmap Index Scan [payments_currency_paid_ix]",
+          "Nested Loop",
+          "Bitmap Index Scan [refunds_completed_ix]",
+          "Index Scan [payments_pkey]"
+        ]
+      }
+    },
+    "W1": {
+      "before": {
+        "ms": 17.693,
+        "hits": 11128,
+        "reads": 0,
+        "dirtied": 10,
+        "wal_bytes": 359565,
+        "nodes": [
+          "ModifyTable",
+          "Index Only Scan [bookings_pkey]"
+        ]
+      },
+      "after": {
+        "ms": 15.45,
+        "hits": 12301,
+        "reads": 0,
+        "dirtied": 13,
+        "wal_bytes": 434919,
+        "nodes": [
+          "ModifyTable",
+          "Index Only Scan [bookings_pkey]"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+# ПРИЛОЖЕНИЕ Б
+## Проектные листинги аналитических запросов
+Листинги используют имена полей модели. Параметры с префиксом «:» передаёт сервер приложения. Временные интервалы задаются как [начало, конец). Даты отчётности формируются в часовом поясе Europe/Moscow.
+$ Q1 — Рейсы по направлению и периоду
+SELECT f.flight_id, f.scheduled_departure, f.scheduled_arrival,
+       a.iata_code AS origin, b.iata_code AS destination
+FROM flights f
+JOIN routes r USING (route_id)
+JOIN airports a ON a.airport_id = r.departure_airport_id
+JOIN airports b ON b.airport_id = r.arrival_airport_id
+WHERE a.iata_code = :origin AND b.iata_code = :destination
+  AND f.scheduled_departure >= :starts_at
+  AND f.scheduled_departure < :ends_at
+  AND f.status IN ('scheduled', 'delayed')
+ORDER BY f.scheduled_departure, f.flight_id
+LIMIT :page_size;
+$ Q2 — Места, доступные на момент поиска
+SELECT s.seat_id, s.seat_number
+FROM flights f
+JOIN aircraft_seats s USING (aircraft_id)
+WHERE f.flight_id = :flight_id
+  AND f.status IN ('scheduled', 'delayed')
+  AND f.scheduled_departure > :checked_at
+  AND s.service_class = :service_class
+  AND NOT EXISTS (
+    SELECT 1
+    FROM tickets t JOIN bookings b USING (booking_id)
+    WHERE t.flight_id = f.flight_id AND t.seat_id = s.seat_id
+      AND t.status = 'active' AND t.seat_id IS NOT NULL
+      AND (b.status = 'confirmed'
+        OR (b.status = 'pending' AND b.expires_at >= :checked_at))
+  )
+ORDER BY s.seat_number;
+$ Q3 — Бронь и состав заказа
+SELECT b.booking_code, c.full_name, t.ticket_number, t.price,
+       COALESCE(g.bag_count, 0) AS bag_count,
+       COALESCE(g.bag_price, 0) AS bag_price
+FROM bookings b
+JOIN customers c USING (customer_id)
+JOIN tickets t USING (booking_id)
+LEFT JOIN LATERAL (
+  SELECT COUNT(*) AS bag_count, SUM(bg.price) AS bag_price
+  FROM baggage bg WHERE bg.ticket_id = t.ticket_id
+) g ON TRUE
+WHERE b.booking_id = :booking_id AND c.customer_id = :customer_id;
+$ Q4 — Истёкшие удержания с активными билетами
+SELECT b.booking_id, b.expires_at
+FROM bookings b
+WHERE b.status = 'pending' AND b.expires_at < :checked_at
+  AND EXISTS (
+    SELECT 1 FROM tickets t
+    WHERE t.booking_id = b.booking_id AND t.status = 'active'
+  )
+ORDER BY b.expires_at, b.booking_id;
+$ Q5 — Маршруты с продажами выше заданного порога
+SELECT f.route_id, COUNT(*) AS sold
+FROM flights f
+JOIN tickets t USING (flight_id)
+JOIN bookings b USING (booking_id)
+WHERE t.status = 'active' AND b.status = 'confirmed'
+  AND f.scheduled_departure >= :starts_at
+  AND f.scheduled_departure < :ends_at
+GROUP BY f.route_id
+HAVING COUNT(*) >= :min_sales
+ORDER BY sold DESC, f.route_id;
+$ Q6 — Заказы с повторными попытками оплаты за период
+SELECT booking_id, COUNT(*) AS attempts,
+       COUNT(*) FILTER (WHERE status = 'failed') AS failed
+FROM payments
+WHERE created_at >= :starts_at AND created_at < :ends_at
+GROUP BY booking_id
+HAVING COUNT(*) > 1
+ORDER BY failed DESC, booking_id;
+$ Q7 — Загрузка по маршрутам и ранги внутри месяца
+WITH capacity AS (
+  SELECT f.flight_id, f.route_id, a.seat_capacity,
+         date_trunc('month', f.scheduled_departure
+           AT TIME ZONE 'Europe/Moscow')::date AS report_month
+  FROM flights f JOIN aircraft a USING (aircraft_id)
+  WHERE f.status <> 'cancelled'
+    AND f.scheduled_departure >= :starts_at
+    AND f.scheduled_departure < :ends_at
+), sold AS (
+  SELECT t.flight_id, COUNT(*) AS seats_sold
+  FROM capacity c JOIN tickets t USING (flight_id)
+  JOIN bookings b USING (booking_id)
+  WHERE t.status = 'active' AND b.status = 'confirmed'
+  GROUP BY t.flight_id
+), route_load AS (
+  SELECT c.report_month, c.route_id,
+         SUM(COALESCE(s.seats_sold, 0)) AS sold_seats,
+         SUM(c.seat_capacity) AS available_seats
+  FROM capacity c LEFT JOIN sold s USING (flight_id)
+  GROUP BY c.report_month, c.route_id
+)
+SELECT *, ROUND(100 * sold_seats / NULLIF(available_seats, 0), 2)
+            AS occupancy_percent,
+       RANK() OVER (PARTITION BY report_month
+         ORDER BY sold_seats / NULLIF(available_seats, 0) DESC NULLS LAST)
+            AS occupancy_rank
+FROM route_load
+ORDER BY report_month, occupancy_rank, route_id;
+$ Q8 — Дневной и накопительный чистый поток в указанной валюте
+WITH events AS (
+  SELECT (p.paid_at AT TIME ZONE 'Europe/Moscow')::date AS day,
+         p.amount AS net
+  FROM payments p
+  WHERE p.currency = :currency
+    AND p.paid_at >= :starts_at AND p.paid_at < :ends_at
+  UNION ALL
+  SELECT (r.completed_at AT TIME ZONE 'Europe/Moscow')::date,
+         -r.amount
+  FROM refunds r JOIN payments p USING (payment_id)
+  WHERE r.status = 'succeeded' AND p.currency = :currency
+    AND r.completed_at >= :starts_at AND r.completed_at < :ends_at
+), daily AS (
+  SELECT day, SUM(net) AS net FROM events GROUP BY day
+), calendar AS (
+  SELECT CAST(:first_day AS date) + i AS day
+  FROM generate_series(
+    0, CAST(:end_day AS date) - CAST(:first_day AS date) - 1
+  ) AS s(i)
+)
+SELECT c.day, :currency AS currency, COALESCE(d.net, 0) AS net,
+       SUM(COALESCE(d.net, 0)) OVER (ORDER BY c.day
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_net
+FROM calendar c LEFT JOIN daily d USING (day)
+ORDER BY c.day;
