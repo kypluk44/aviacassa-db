@@ -37,6 +37,13 @@ BEGIN;
 INSERT INTO schema_versions(version) VALUES(5);
 COMMIT;
 \endif
+SELECT NOT EXISTS(SELECT FROM schema_versions WHERE version=6) AS needs_v6 \gset
+\if :needs_v6
+BEGIN;
+\i flight-cancellation.sql
+INSERT INTO schema_versions(version) VALUES(6);
+COMMIT;
+\endif
 \getenv app_password APP_DB_PASSWORD
 SELECT format('CREATE ROLE avia_app LOGIN PASSWORD %L', :'app_password')
  WHERE NOT EXISTS(SELECT FROM pg_roles WHERE rolname='avia_app') \gexec

@@ -49,6 +49,8 @@ async def pg_error(_: Request, error: psycopg.Error):
         "40001": (409, "Конфликт транзакций, повторите запрос"),
         "57014": (503, "Истекло время выполнения операции"),
     }.get(state, (503, "База данных недоступна"))
+    if error.diag.constraint_name == "flight_has_active_tickets":
+        detail = "Сначала отмените активные бронирования рейса"
     if error.diag.constraint_name == "one_active_seat":
         detail = "Место уже занято"
     if error.diag.constraint_name == "one_active_passenger":

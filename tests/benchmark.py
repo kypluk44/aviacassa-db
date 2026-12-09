@@ -65,7 +65,7 @@ try:
     for name in ("schema.sql", "load.sql"):
         sql(database, root.joinpath("sql", name).read_text().replace(":scale", str(scale)))
     sql(database, "CREATE TABLE schema_versions(version int PRIMARY KEY);")
-    for name in ("migration.sql", "service.sql", "booking-flight.sql", "catalogs.sql"):
+    for name in ("migration.sql", "service.sql", "booking-flight.sql", "catalogs.sql", "flight-cancellation.sql"):
         sql(database, root.joinpath("sql", name).read_text())
     sql(database, "DROP INDEX routes_airports_ix, payments_currency_paid_ix, refunds_completed_ix; ANALYZE;")
     report = {"version": sql(database, "SHOW server_version;"),
