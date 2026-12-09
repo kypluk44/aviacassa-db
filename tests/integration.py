@@ -52,7 +52,7 @@ def check(label, actual, expected):
 
 now = datetime.now(timezone.utc)
 migrations = sql("SELECT array_agg(version) FROM schema_versions;")
-check("versions_applied", migrations, "{1,2,3,4,5}")
+check("versions_applied", migrations, "{1,2,3,4,5,6}")
 check("historical_rows_and_confirmations",
       sql("SELECT (SELECT count(*) FROM bookings),(SELECT count(*) FROM payments),(SELECT count(*) FROM booking_confirmations);"),
       "400|400|320")
@@ -160,6 +160,11 @@ check("Q6_counts_payment_attempts", next(row for row in attempts if row["booking
 
 check("draft_flight_consistency",
       sql(f"SELECT count(*) FROM tickets t JOIN bookings b USING(booking_id) WHERE t.flight_id<>b.flight_id;"), "0")
+flight_update = call(f"/schedule/{flight}")
+flight_update["status"] = "cancelled"
+blocked_cancel = call(f"/schedule/{flight}", method="PUT", body=flight_update, expected=409)
+check("prevent_cancellation_with_paid_tickets", blocked_cancel["sqlstate"], "23514")
+check("blocked_cancellation_keeps_schedule", call(f"/schedule/{flight}")["status"], "scheduled")
 blocked_delete = call(f"/schedule/{flight}", method="DELETE", expected=409)
 check("schedule_preserves_ticketed_flight", blocked_delete["sqlstate"], "23503")
 check("audit_for_both_entities",
@@ -226,4 +231,8 @@ check("tariff_exclusion_sqlstate", duplicate["sqlstate"], "23P01")
 fare_path = f"/fares/{fare['fare_id']}"
 check("tariff_update", call(fare_path, method="PUT", body={**new_fare, "base_price": 8100})["base_price"], 8100)
 check("tariff_delete", call(fare_path, method="DELETE")["fare_id"], fare["fare_id"])
+unused = create_flight(5)
+unused_update = call(f"/schedule/{unused}")
+unused_update["status"] = "cancelled"
+check("cancel_empty_flight", call(f"/schedule/{unused}", method="PUT", body=unused_update)["status"], "cancelled")
 print(f"{len(checks)} checks passed.")
