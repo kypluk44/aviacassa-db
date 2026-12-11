@@ -33,11 +33,13 @@ WHERE f.flight_id = :flight_id
 ORDER BY s.seat_number;
 $ Q3 — Бронь и состав заказа
 SELECT b.booking_code, c.full_name, t.ticket_number, t.price,
+       t.passenger_id, t.seat_id, s.seat_number, t.status AS ticket_status,
        COALESCE(g.bag_count, 0) AS bag_count,
        COALESCE(g.bag_price, 0) AS bag_price
 FROM bookings b
 JOIN customers c USING (customer_id)
 JOIN tickets t USING (booking_id)
+LEFT JOIN aircraft_seats s ON s.seat_id = t.seat_id
 LEFT JOIN LATERAL (
   SELECT COUNT(*) AS bag_count, SUM(bg.price) AS bag_price
   FROM baggage bg WHERE bg.ticket_id = t.ticket_id
