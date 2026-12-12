@@ -128,6 +128,11 @@ booking = accepted["booking_id"]
 check("create_order_with_baggage", accepted["tickets"][0]["bag_count"], 1)
 check("hold_removes_seat", len(call(f"/flights/{flight}/seats")), 23)
 read_back = call(f"/bookings/{booking}", params={"customer_id": 1})
+for order in (accepted, read_back):
+    ticket = order["tickets"][0]
+    check("ticket_details_" + ("create" if order is accepted else "read"),
+          (ticket["passenger_id"], ticket["seat_id"], ticket["seat_number"], ticket["ticket_status"]),
+          (21, 1, "A01", "active"))
 check("booking_read", (read_back["status"], read_back["flight_id"]), ("pending", flight))
 sql(f"""DO $$ BEGIN
   INSERT INTO tickets(ticket_number,booking_id,passenger_id,flight_id,seat_id,service_class,status,price)
