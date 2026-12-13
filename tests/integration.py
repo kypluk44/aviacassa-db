@@ -210,6 +210,7 @@ check("parallel_active_ticket_invariant", sql(f"SELECT count(*) FROM tickets WHE
 check("no_partial_order_after_race", sql(f"""SELECT count(*) FROM bookings b
     WHERE b.booking_id>=10000 AND NOT EXISTS(SELECT 1 FROM tickets t WHERE t.booking_id=b.booking_id);"""), "0")
 check("two_sessions_commit", race(empty_flight, 3, True), "one winner, B waited; 23505 after COMMIT")
+check("different_seats_same_flight", race(create_flight(6), 1, True, other_seat=2), "two winners, B waited")
 third_flight = create_flight(3)
 check("two_sessions_rollback", race(third_flight, 3, False), "one winner, B waited; success after ROLLBACK")
 expired = call("/bookings", method="POST", body=booking_data(4, 25), expected=201)

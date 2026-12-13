@@ -20,9 +20,9 @@ def order(flight, seat, passenger):
     return f"SELECT fn_create_booking({flight},1,'{lines}');"
 
 
-def race(flight, seat, commit):
+def race(flight, seat, commit, *, other_seat=None):
     session_a = order(flight, seat, 50)
-    session_b = order(flight, seat, 51)
+    session_b = order(flight, seat if other_seat is None else other_seat, 51)
     label = f"avia_verify_{flight}"
 
     def contender():
@@ -49,6 +49,14 @@ def race(flight, seat, commit):
             a.stdin.flush()
         result_b = b.result(timeout=12)
         assert a.wait(timeout=12) == 0
+    if other_seat is not None:
+        assert commit and other_seat != seat
+        assert result_b.returncode == 0, result_b.stderr
+        pairs = run(f"""SELECT seat_id,booking_id FROM tickets
+                       WHERE flight_id={flight} AND status='active'
+                       AND seat_id IN ({seat},{other_seat})""")
+        assert set(pairs.stdout.splitlines()) == {f"{seat}|{id_a}", f"{other_seat}|{result_b.stdout.strip()}"}
+        return "two winners, B waited"
     if commit:
         assert result_b.returncode != 0 and "23505" in result_b.stderr and "one_active_seat" in result_b.stderr
         winner = id_a
