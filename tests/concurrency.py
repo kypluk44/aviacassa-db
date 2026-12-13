@@ -35,11 +35,14 @@ def race(flight, seat, commit, *, other_seat=None):
         # psql emits the booking primary key after the function has obtained its locks.
         id_a = a.stdout.readline().strip()
         assert id_a.isdecimal(), a.stderr.read()
+        started = time.monotonic()
         b = pool.submit(contender)
         try:
             for _ in range(60):
                 waited = run(f"SELECT count(*) FROM pg_stat_activity WHERE application_name='{label}' AND wait_event_type='Lock';")
                 if waited.stdout.strip() == "1":
+                    observed_ms = (time.monotonic() - started) * 1000
+                    print(f"Lock observed after {observed_ms:.0f} ms on flight {flight}", flush=True)
                     break
                 time.sleep(.04)
             else:
