@@ -22,10 +22,14 @@ INSERT INTO tickets
  SELECT i,'T'||i,1+(i-1)%(80000 * :scale),i,f.flight_id,40*(f.aircraft_id-1)+(i-1)/(10000 * :scale)+1,'economy',
         CASE WHEN (1+(i-1)%(80000 * :scale))%10=0 THEN 'cancelled' ELSE 'active' END,5000+(i%21)*100
  FROM generate_series(1,(120000 * :scale)) i JOIN flights f ON f.flight_id=1+(i-1)%(10000 * :scale);
-INSERT INTO payments
- SELECT i,i,5000+(i%21)*100,'RUB',t,CASE WHEN i%10<>0 THEN t END,
-       CASE WHEN i%10=0 THEN 'failed' ELSE 'completed' END
- FROM (SELECT i,TIMESTAMPTZ '2029-12-01+03'+i*INTERVAL '1 minute' AS t FROM generate_series(1,(80000 * :scale)) i) x;
+INSERT INTO payments(payment_id, booking_id, amount, currency, created_at, paid_at, status)
+SELECT b.booking_id, b.booking_id, SUM(t.price), 'RUB', b.created_at,
+       CASE WHEN b.status = 'confirmed' THEN b.created_at END,
+       CASE WHEN b.status = 'confirmed' THEN 'completed' ELSE 'failed' END
+FROM bookings b
+JOIN tickets t USING (booking_id)
+GROUP BY b.booking_id
+ORDER BY b.booking_id;
 INSERT INTO refunds
  SELECT i,i,500,'succeeded',paid_at+INTERVAL '1 day' FROM payments JOIN generate_series(1,(80000 * :scale)) i ON payment_id=i WHERE i%17=0 AND paid_at IS NOT NULL;
 ANALYZE;
