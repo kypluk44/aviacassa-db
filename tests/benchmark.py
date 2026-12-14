@@ -72,6 +72,15 @@ try:
               "load_counts": sql(database, """SELECT (SELECT count(*) FROM flights),(SELECT count(*) FROM bookings),
                  (SELECT count(*) FROM tickets),(SELECT count(*) FROM payments),(SELECT count(*) FROM refunds);"""),
               "measurements": {}}
+    mismatches = sql(database, """
+        SELECT COUNT(*) FROM payments p
+        JOIN (SELECT booking_id, SUM(price) AS total FROM tickets GROUP BY booking_id) t
+          USING (booking_id)
+        WHERE p.amount <> t.total;
+    """)
+    if mismatches != "0":
+        raise RuntimeError(f"Incorrect booking totals in benchmark data: {mismatches}")
+    report["payment_mismatches"] = int(mismatches)
     expected = {name: sql(database, statement + ";") for name, statement in workload.items()}
     payment_insert = """INSERT INTO payments
       (payment_id,booking_id,amount,currency,created_at,status)
