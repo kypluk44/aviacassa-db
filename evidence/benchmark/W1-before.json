@@ -8,15 +8,15 @@
       "Relation Name": "payments",
       "Alias": "payments",
       "Startup Cost": 0.42,
-      "Total Cost": 69.66,
+      "Total Cost": 67.76,
       "Plan Rows": 0,
       "Plan Width": 0,
-      "Actual Startup Time": 3.629,
-      "Actual Total Time": 3.629,
+      "Actual Startup Time": 3.691,
+      "Actual Total Time": 3.691,
       "Actual Rows": 0.0,
       "Actual Loops": 1,
       "Disabled": false,
-      "Shared Hit Blocks": 11363,
+      "Shared Hit Blocks": 11362,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 12,
       "Shared Written Blocks": 11,
@@ -41,11 +41,11 @@
           "Relation Name": "bookings",
           "Alias": "bookings",
           "Startup Cost": 0.42,
-          "Total Cost": 69.66,
-          "Plan Rows": 1033,
+          "Total Cost": 67.76,
+          "Plan Rows": 993,
           "Plan Width": 104,
-          "Actual Startup Time": 0.017,
-          "Actual Total Time": 0.347,
+          "Actual Startup Time": 0.02,
+          "Actual Total Time": 0.358,
           "Actual Rows": 1000.0,
           "Actual Loops": 1,
           "Disabled": false,
@@ -53,7 +53,7 @@
           "Rows Removed by Index Recheck": 0,
           "Heap Fetches": 1660,
           "Index Searches": 1,
-          "Shared Hit Blocks": 1332,
+          "Shared Hit Blocks": 1331,
           "Shared Read Blocks": 0,
           "Shared Dirtied Blocks": 0,
           "Shared Written Blocks": 0,
@@ -71,7 +71,7 @@
       ]
     },
     "Planning": {
-      "Shared Hit Blocks": 122,
+      "Shared Hit Blocks": 121,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 0,
       "Shared Written Blocks": 0,
@@ -82,23 +82,23 @@
       "Temp Read Blocks": 0,
       "Temp Written Blocks": 0
     },
-    "Planning Time": 0.37,
+    "Planning Time": 0.393,
     "Triggers": [
       {
-        "Trigger Name": "RI_ConstraintTrigger_c_22303",
+        "Trigger Name": "RI_ConstraintTrigger_c_18611",
         "Constraint Name": "payments_booking_id_fkey",
         "Relation": "payments",
-        "Time": 6.577,
+        "Time": 6.001,
         "Calls": 1000
       },
       {
         "Trigger Name": "audit_payments",
         "Relation": "payments",
-        "Time": 5.931,
+        "Time": 5.483,
         "Calls": 1000
       }
     ],
-    "Execution Time": 16.239
+    "Execution Time": 15.277
   },
   {
     "Plan": {
@@ -109,15 +109,15 @@
       "Relation Name": "payments",
       "Alias": "payments",
       "Startup Cost": 0.42,
-      "Total Cost": 69.66,
+      "Total Cost": 67.76,
       "Plan Rows": 0,
       "Plan Width": 0,
-      "Actual Startup Time": 3.683,
-      "Actual Total Time": 3.683,
+      "Actual Startup Time": 3.728,
+      "Actual Total Time": 3.729,
       "Actual Rows": 0.0,
       "Actual Loops": 1,
       "Disabled": false,
-      "Shared Hit Blocks": 11125,
+      "Shared Hit Blocks": 11124,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 10,
       "Shared Written Blocks": 10,
@@ -142,11 +142,11 @@
           "Relation Name": "bookings",
           "Alias": "bookings",
           "Startup Cost": 0.42,
-          "Total Cost": 69.66,
-          "Plan Rows": 1033,
+          "Total Cost": 67.76,
+          "Plan Rows": 993,
           "Plan Width": 104,
-          "Actual Startup Time": 0.015,
-          "Actual Total Time": 0.378,
+          "Actual Startup Time": 0.013,
+          "Actual Total Time": 0.348,
           "Actual Rows": 1000.0,
           "Actual Loops": 1,
           "Disabled": false,
@@ -154,7 +154,7 @@
           "Rows Removed by Index Recheck": 0,
           "Heap Fetches": 1660,
           "Index Searches": 1,
-          "Shared Hit Blocks": 1332,
+          "Shared Hit Blocks": 1331,
           "Shared Read Blocks": 0,
           "Shared Dirtied Blocks": 0,
           "Shared Written Blocks": 0,
@@ -172,7 +172,7 @@
       ]
     },
     "Planning": {
-      "Shared Hit Blocks": 122,
+      "Shared Hit Blocks": 121,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 0,
       "Shared Written Blocks": 0,
@@ -183,23 +183,23 @@
       "Temp Read Blocks": 0,
       "Temp Written Blocks": 0
     },
-    "Planning Time": 0.44,
+    "Planning Time": 0.355,
     "Triggers": [
       {
-        "Trigger Name": "RI_ConstraintTrigger_c_22303",
+        "Trigger Name": "RI_ConstraintTrigger_c_18611",
         "Constraint Name": "payments_booking_id_fkey",
         "Relation": "payments",
-        "Time": 6.444,
+        "Time": 5.496,
         "Calls": 1000
       },
       {
         "Trigger Name": "audit_payments",
         "Relation": "payments",
-        "Time": 5.474,
+        "Time": 4.635,
         "Calls": 1000
       }
     ],
-    "Execution Time": 15.712
+    "Execution Time": 13.965
   },
   {
     "Plan": {
@@ -210,15 +210,15 @@
       "Relation Name": "payments",
       "Alias": "payments",
       "Startup Cost": 0.42,
-      "Total Cost": 69.66,
+      "Total Cost": 67.76,
       "Plan Rows": 0,
       "Plan Width": 0,
-      "Actual Startup Time": 3.95,
-      "Actual Total Time": 3.951,
+      "Actual Startup Time": 3.229,
+      "Actual Total Time": 3.23,
       "Actual Rows": 0.0,
       "Actual Loops": 1,
       "Disabled": false,
-      "Shared Hit Blocks": 11225,
+      "Shared Hit Blocks": 11224,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 12,
       "Shared Written Blocks": 12,
@@ -243,11 +243,11 @@
           "Relation Name": "bookings",
           "Alias": "bookings",
           "Startup Cost": 0.42,
-          "Total Cost": 69.66,
-          "Plan Rows": 1033,
+          "Total Cost": 67.76,
+          "Plan Rows": 993,
           "Plan Width": 104,
-          "Actual Startup Time": 0.015,
-          "Actual Total Time": 0.362,
+          "Actual Startup Time": 0.016,
+          "Actual Total Time": 0.348,
           "Actual Rows": 1000.0,
           "Actual Loops": 1,
           "Disabled": false,
@@ -255,7 +255,7 @@
           "Rows Removed by Index Recheck": 0,
           "Heap Fetches": 1660,
           "Index Searches": 1,
-          "Shared Hit Blocks": 1332,
+          "Shared Hit Blocks": 1331,
           "Shared Read Blocks": 0,
           "Shared Dirtied Blocks": 0,
           "Shared Written Blocks": 0,
@@ -273,7 +273,7 @@
       ]
     },
     "Planning": {
-      "Shared Hit Blocks": 122,
+      "Shared Hit Blocks": 121,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 0,
       "Shared Written Blocks": 0,
@@ -284,23 +284,23 @@
       "Temp Read Blocks": 0,
       "Temp Written Blocks": 0
     },
-    "Planning Time": 0.982,
+    "Planning Time": 0.365,
     "Triggers": [
       {
-        "Trigger Name": "RI_ConstraintTrigger_c_22303",
+        "Trigger Name": "RI_ConstraintTrigger_c_18611",
         "Constraint Name": "payments_booking_id_fkey",
         "Relation": "payments",
-        "Time": 7.826,
+        "Time": 5.456,
         "Calls": 1000
       },
       {
         "Trigger Name": "audit_payments",
         "Relation": "payments",
-        "Time": 6.432,
+        "Time": 4.686,
         "Calls": 1000
       }
     ],
-    "Execution Time": 18.322
+    "Execution Time": 13.474
   },
   {
     "Plan": {
@@ -311,15 +311,15 @@
       "Relation Name": "payments",
       "Alias": "payments",
       "Startup Cost": 0.42,
-      "Total Cost": 69.66,
+      "Total Cost": 67.76,
       "Plan Rows": 0,
       "Plan Width": 0,
-      "Actual Startup Time": 3.923,
-      "Actual Total Time": 3.923,
+      "Actual Startup Time": 3.404,
+      "Actual Total Time": 3.404,
       "Actual Rows": 0.0,
       "Actual Loops": 1,
       "Disabled": false,
-      "Shared Hit Blocks": 11251,
+      "Shared Hit Blocks": 11250,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 9,
       "Shared Written Blocks": 9,
@@ -344,11 +344,11 @@
           "Relation Name": "bookings",
           "Alias": "bookings",
           "Startup Cost": 0.42,
-          "Total Cost": 69.66,
-          "Plan Rows": 1033,
+          "Total Cost": 67.76,
+          "Plan Rows": 993,
           "Plan Width": 104,
-          "Actual Startup Time": 0.013,
-          "Actual Total Time": 0.388,
+          "Actual Startup Time": 0.018,
+          "Actual Total Time": 0.332,
           "Actual Rows": 1000.0,
           "Actual Loops": 1,
           "Disabled": false,
@@ -356,7 +356,7 @@
           "Rows Removed by Index Recheck": 0,
           "Heap Fetches": 1660,
           "Index Searches": 1,
-          "Shared Hit Blocks": 1332,
+          "Shared Hit Blocks": 1331,
           "Shared Read Blocks": 0,
           "Shared Dirtied Blocks": 0,
           "Shared Written Blocks": 0,
@@ -374,7 +374,7 @@
       ]
     },
     "Planning": {
-      "Shared Hit Blocks": 122,
+      "Shared Hit Blocks": 121,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 0,
       "Shared Written Blocks": 0,
@@ -385,23 +385,23 @@
       "Temp Read Blocks": 0,
       "Temp Written Blocks": 0
     },
-    "Planning Time": 0.39,
+    "Planning Time": 0.394,
     "Triggers": [
       {
-        "Trigger Name": "RI_ConstraintTrigger_c_22303",
+        "Trigger Name": "RI_ConstraintTrigger_c_18611",
         "Constraint Name": "payments_booking_id_fkey",
         "Relation": "payments",
-        "Time": 7.877,
+        "Time": 6.241,
         "Calls": 1000
       },
       {
         "Trigger Name": "audit_payments",
         "Relation": "payments",
-        "Time": 6.686,
+        "Time": 5.097,
         "Calls": 1000
       }
     ],
-    "Execution Time": 18.596
+    "Execution Time": 14.848
   },
   {
     "Plan": {
@@ -412,15 +412,15 @@
       "Relation Name": "payments",
       "Alias": "payments",
       "Startup Cost": 0.42,
-      "Total Cost": 69.66,
+      "Total Cost": 67.76,
       "Plan Rows": 0,
       "Plan Width": 0,
-      "Actual Startup Time": 3.872,
-      "Actual Total Time": 3.872,
+      "Actual Startup Time": 3.157,
+      "Actual Total Time": 3.157,
       "Actual Rows": 0.0,
       "Actual Loops": 1,
       "Disabled": false,
-      "Shared Hit Blocks": 11128,
+      "Shared Hit Blocks": 11127,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 10,
       "Shared Written Blocks": 10,
@@ -445,11 +445,11 @@
           "Relation Name": "bookings",
           "Alias": "bookings",
           "Startup Cost": 0.42,
-          "Total Cost": 69.66,
-          "Plan Rows": 1033,
+          "Total Cost": 67.76,
+          "Plan Rows": 993,
           "Plan Width": 104,
-          "Actual Startup Time": 0.013,
-          "Actual Total Time": 0.367,
+          "Actual Startup Time": 0.014,
+          "Actual Total Time": 0.313,
           "Actual Rows": 1000.0,
           "Actual Loops": 1,
           "Disabled": false,
@@ -457,7 +457,7 @@
           "Rows Removed by Index Recheck": 0,
           "Heap Fetches": 1660,
           "Index Searches": 1,
-          "Shared Hit Blocks": 1332,
+          "Shared Hit Blocks": 1331,
           "Shared Read Blocks": 0,
           "Shared Dirtied Blocks": 0,
           "Shared Written Blocks": 0,
@@ -475,7 +475,7 @@
       ]
     },
     "Planning": {
-      "Shared Hit Blocks": 122,
+      "Shared Hit Blocks": 121,
       "Shared Read Blocks": 0,
       "Shared Dirtied Blocks": 0,
       "Shared Written Blocks": 0,
@@ -486,22 +486,22 @@
       "Temp Read Blocks": 0,
       "Temp Written Blocks": 0
     },
-    "Planning Time": 0.363,
+    "Planning Time": 0.352,
     "Triggers": [
       {
-        "Trigger Name": "RI_ConstraintTrigger_c_22303",
+        "Trigger Name": "RI_ConstraintTrigger_c_18611",
         "Constraint Name": "payments_booking_id_fkey",
         "Relation": "payments",
-        "Time": 7.408,
+        "Time": 5.473,
         "Calls": 1000
       },
       {
         "Trigger Name": "audit_payments",
         "Relation": "payments",
-        "Time": 6.305,
+        "Time": 4.593,
         "Calls": 1000
       }
     ],
-    "Execution Time": 17.693
+    "Execution Time": 13.327
   }
 ]

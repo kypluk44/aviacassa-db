@@ -4,7 +4,7 @@
   "measurements": {
     "Q1": {
       "before": {
-        "ms": 0.179,
+        "ms": 0.192,
         "hits": 21,
         "reads": 0,
         "dirtied": 0,
@@ -20,7 +20,7 @@
         ]
       },
       "after": {
-        "ms": 0.093,
+        "ms": 0.092,
         "hits": 18,
         "reads": 0,
         "dirtied": 0,
@@ -37,7 +37,7 @@
     },
     "Q2": {
       "before": {
-        "ms": 0.206,
+        "ms": 0.2,
         "hits": 59,
         "reads": 0,
         "dirtied": 0,
@@ -55,7 +55,7 @@
         ]
       },
       "after": {
-        "ms": 0.205,
+        "ms": 0.195,
         "hits": 59,
         "reads": 0,
         "dirtied": 0,
@@ -75,7 +75,7 @@
     },
     "Q8": {
       "before": {
-        "ms": 3.426,
+        "ms": 3.411,
         "hits": 1072,
         "reads": 0,
         "dirtied": 0,
@@ -94,7 +94,7 @@
         ]
       },
       "after": {
-        "ms": 0.766,
+        "ms": 0.781,
         "hits": 259,
         "reads": 0,
         "dirtied": 0,
@@ -117,19 +117,19 @@
     },
     "W1": {
       "before": {
-        "ms": 17.693,
-        "hits": 11128,
+        "ms": 13.965,
+        "hits": 11124,
         "reads": 0,
         "dirtied": 10,
-        "wal_bytes": 359565,
+        "wal_bytes": 362406,
         "nodes": [
           "ModifyTable",
           "Index Only Scan [bookings_pkey]"
         ]
       },
       "after": {
-        "ms": 15.45,
-        "hits": 12301,
+        "ms": 15.208,
+        "hits": 12300,
         "reads": 0,
         "dirtied": 13,
         "wal_bytes": 434919,
@@ -139,5 +139,6 @@
         ]
       }
     }
-  }
+  },
+  "payment_mismatches": 0
 }
