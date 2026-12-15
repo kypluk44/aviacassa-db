@@ -46,4 +46,16 @@ BEGIN
 END $$;
 SQL
 echo 'PASS migration_v5_to_v6'
+snapshot() {
+    psql -XAtq -v ON_ERROR_STOP=1 -c "
+      SELECT array_agg(version ORDER BY version),max(applied_at),
+             (SELECT count(*) FROM bookings),(SELECT count(*) FROM payments),
+             (SELECT count(*) FROM refunds),(SELECT count(*) FROM audit_log)
+      FROM schema_versions;"
+}
+before=$(snapshot)
+sh /sql/migrate.sh >/dev/null
+after=$(snapshot)
+test "$before" = "$after"
+echo 'PASS migration_replay_preserves_versions_and_counts'
 CONTAINER
