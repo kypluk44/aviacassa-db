@@ -17,4 +17,5 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 ./start.sh >&2
+sh tests/migrations.sh
 python3 tests/integration.py
