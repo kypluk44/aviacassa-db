@@ -1,4 +1,6 @@
-PASS versions_applied: {1,2,3,4,5}
+PASS migration_v5_to_v6
+PASS migration_replay_preserves_versions_and_counts
+PASS versions_applied: {1,2,3,4,5,6}
 PASS historical_rows_and_confirmations: 400|400|320
 PASS operational_seed: 1650
 PASS runtime_role: avia_app
@@ -18,6 +20,8 @@ PASS free_seats: 24
 PASS whole_booking_rollback_on_second_ticket: 400|600|1200
 PASS create_order_with_baggage: 1
 PASS hold_removes_seat: 23
+PASS ticket_details_create: (21, 1, 'A01', 'active')
+PASS ticket_details_read: (21, 1, 'A01', 'active')
 PASS booking_read: ('pending', 10000)
 PASS database_rejects_ticket_on_another_flight: 0
 PASS failed_payment_keeps_hold: failed
@@ -27,6 +31,8 @@ PASS payment_replay: 10002
 PASS payment_confirmation: confirmed
 PASS Q6_counts_payment_attempts: {'booking_id': 10001, 'attempts': 2, 'failed': 1}
 PASS draft_flight_consistency: 0
+PASS prevent_cancellation_with_paid_tickets: 23514
+PASS blocked_cancellation_keeps_schedule: scheduled
 PASS schedule_preserves_ticketed_flight: 23503
 PASS audit_for_both_entities: 2
 PASS Q5_expected_sales: [{'route_id': 1, 'sold': 1}]
@@ -40,16 +46,21 @@ PASS materialized_refresh: 0
 PASS parallel_http_single_winner: ['accepted', 'conflict']
 PASS parallel_active_ticket_invariant: 1
 PASS no_partial_order_after_race: 0
+Lock observed after 77 ms on flight 10001
 PASS two_sessions_commit: one winner, B waited; 23505 after COMMIT
+Lock observed after 75 ms on flight 10002
+PASS different_seats_same_flight: two winners, B waited
+Lock observed after 188 ms on flight 10003
 PASS two_sessions_rollback: one winner, B waited; success after ROLLBACK
 PASS effective_expiration: expired
 PASS Q4_lists_expired_hold: True
 PASS reuse_expired_seat: pending
 PASS expired_order_cancelled_atomically: cancelled|cancelled
 PASS schedule_update: delayed
-PASS schedule_delete_unused: 10003
+PASS schedule_delete_unused: 10004
 PASS schedule_delete_cascades_history: 0
 PASS tariff_exclusion_sqlstate: 23P01
 PASS tariff_update: 8100.0
 PASS tariff_delete: 10000
-54 checks passed.
+PASS cancel_empty_flight: cancelled
+60 checks passed.
